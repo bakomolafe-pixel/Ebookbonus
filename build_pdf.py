@@ -130,6 +130,24 @@ def draw_corner_ornaments(c, color=GOLD, inset=36, size=22, weight=1.2):
     c.line(PAGE_W - inset, PAGE_H - inset, PAGE_W - inset, PAGE_H - inset - size)
 
 
+BRAND_NAME = "Created by Midas Advantage"
+BRAND_URL  = "https://digitalbundle.midasadvantage.com"
+
+
+def draw_branded_footer(c, dark_bg=False):
+    """Adds 'Created by Midas Advantage' + website URL at the bottom of every page."""
+    text_color = GOLD_SOFT if dark_bg else MUTED
+    url_color  = GOLD if dark_bg else GOLD
+    y_name = 38
+    y_url  = 24
+    centered_text(c, BRAND_NAME, y_name, "Helvetica-Bold", 9, text_color)
+    centered_text(c, BRAND_URL, y_url, "Helvetica", 8, url_color)
+    # Make the URL clickable
+    c.linkURL(BRAND_URL,
+              (PAGE_W / 2 - 130, y_url - 4, PAGE_W / 2 + 130, y_url + 10),
+              relative=0, thickness=0)
+
+
 def centered_text(c, text, y, font, size, color):
     c.setFont(font, size)
     c.setFillColor(color)
@@ -198,8 +216,12 @@ def page_cover(c):
     centered_text(c, "EXCLUSIVE  •  PREMIUM", 158,
                   "Helvetica-Bold", 14, NAVY)
 
-    centered_text(c, "A Bonus Designed To Elevate Your Brand",
-                  100, "Helvetica-Oblique", 12, GOLD_SOFT)
+    # Branding on cover
+    centered_text(c, BRAND_NAME, 100, "Helvetica-Bold", 12, CHAMPAGNE)
+    centered_text(c, BRAND_URL, 82, "Helvetica", 10, GOLD_SOFT)
+    c.linkURL(BRAND_URL,
+              (PAGE_W / 2 - 140, 78, PAGE_W / 2 + 140, 94),
+              relative=0, thickness=0)
 
     c.showPage()
 
@@ -255,8 +277,7 @@ def page_intro(c):
                   y - 60, "Helvetica-Oblique", 18, CHAMPAGNE)
 
     # Footer
-    centered_text(c, "Curated for creators, coaches & digital sellers.",
-                  60, "Helvetica-Oblique", 11, MUTED)
+    draw_branded_footer(c, dark_bg=False)
 
     c.showPage()
 
@@ -320,6 +341,8 @@ def page_how_to(c):
     centered_text(c, "you can return to them again and again.",
                   124, "Helvetica-Oblique", 13, NAVY)
 
+    draw_branded_footer(c, dark_bg=False)
+
     c.showPage()
 
 
@@ -348,6 +371,8 @@ def page_section_title(c):
 
     centered_text(c, "Tap each link. Swipe right. Edit. Publish.",
                   PAGE_H / 2 - 110, "Helvetica-Oblique", 16, CHAMPAGNE)
+
+    draw_branded_footer(c, dark_bg=True)
 
     c.showPage()
 
@@ -462,6 +487,8 @@ def page_template(c, index, total, pack_label, pack_subtitle, description, url):
     centered_text(c, "Curated Premium Bonus  |  Edit Inside Canva",
                   85, "Helvetica-Oblique", 10, MUTED)
 
+    draw_branded_footer(c, dark_bg=False)
+
     c.showPage()
 
 
@@ -485,16 +512,16 @@ def page_closing(c):
                      x1=PAGE_W/2 - 80, x2=PAGE_W/2 + 80)
 
     centered_text(c, "Now Go Create",
-                  PAGE_H - 320, "Helvetica-Bold", 56, CHAMPAGNE)
+                  PAGE_H - 310, "Helvetica-Bold", 38, CHAMPAGNE)
     centered_text(c, "Something Beautiful.",
-                  PAGE_H - 380, "Helvetica-Bold", 56, GOLD)
+                  PAGE_H - 360, "Helvetica-Bold", 38, GOLD)
 
     centered_text(c, "Your premium template vault is officially yours.",
-                  PAGE_H - 440, "Helvetica-Oblique", 16, CHAMPAGNE)
+                  PAGE_H - 420, "Helvetica-Oblique", 16, CHAMPAGNE)
     centered_text(c, "Open a pack, customise it in minutes, and publish",
-                  PAGE_H - 465, "Helvetica-Oblique", 16, CHAMPAGNE)
+                  PAGE_H - 445, "Helvetica-Oblique", 16, CHAMPAGNE)
     centered_text(c, "with the polish of a high-end brand.",
-                  PAGE_H - 490, "Helvetica-Oblique", 16, CHAMPAGNE)
+                  PAGE_H - 470, "Helvetica-Oblique", 16, CHAMPAGNE)
 
     # Gold seal
     cx, cy = PAGE_W / 2, 230
@@ -516,7 +543,14 @@ def page_closing(c):
     c.drawCentredString(cx, cy - 22, "TEMPLATES")
 
     centered_text(c, "Crafted as an exclusive bonus for premium customers.",
-                  120, "Helvetica-Oblique", 11, GOLD_SOFT)
+                  130, "Helvetica-Oblique", 11, GOLD_SOFT)
+
+    # Branding on closing page
+    centered_text(c, BRAND_NAME, 100, "Helvetica-Bold", 12, CHAMPAGNE)
+    centered_text(c, BRAND_URL, 82, "Helvetica", 10, GOLD_SOFT)
+    c.linkURL(BRAND_URL,
+              (PAGE_W / 2 - 140, 78, PAGE_W / 2 + 140, 94),
+              relative=0, thickness=0)
 
     c.showPage()
 
@@ -527,7 +561,7 @@ def page_closing(c):
 def build(out_path="150_Plus_Canva_Templates_Premium_Guide.pdf"):
     c = canvas.Canvas(out_path, pagesize=A4)
     c.setTitle("150+ Ready-To-Use Canva Templates - Premium Bonus Guide")
-    c.setAuthor("Premium Bonus Guide")
+    c.setAuthor("Midas Advantage")
     c.setSubject("9 Premium Canva Template Packs - Bonus Resource")
     c.setKeywords(["Canva", "Templates", "Bonus", "Premium", "Digital Product"])
 
